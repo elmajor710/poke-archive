@@ -5,6 +5,10 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://pokedex.elmajor710.com/old.html</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://pokedex.elmajor710.com/admin.html</loc>
     <priority>0.5</priority>
   </url>

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 
-const html = readFileSync('index.html', 'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+const html = readFileSync('old.html', 'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
 const code = readFileSync('data.js', 'utf8') + '\n' + readFileSync('script.js', 'utf8');
 const fixtures = {
     notice: [{ id: 'notice-1', title: '테스트 공지', content: '공지 내용' }],

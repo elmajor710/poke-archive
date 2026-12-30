@@ -2,7 +2,13 @@
 
 공개 사이트: https://pokedex.elmajor710.com/
 
+예전 아카이브: https://pokedex.elmajor710.com/old.html
+
 관리 화면: https://pokedex.elmajor710.com/admin.html
+
+## 첫 화면(도감)
+
+첫 화면 `index.html`은 `data.json`, `img/`, `it/`, `pl/`만 쓰는 도감입니다. Firebase를 쓰지 않습니다. 아래 설명은 `old.html`(예전 아카이브)과 관리 화면에 관한 것입니다.
 
 ## 운영 방식
 
