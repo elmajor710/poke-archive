@@ -366,23 +366,25 @@ const bauto=u=>{const T=u.b.filter(x=>x.t).map(x=>x.t),L=u.b.filter(x=>x.r),W=u.
 const bgo=p=>`<div class="bgo${BSEND?' two':''}">${BSEND?'<a class="btn go" href="#battle-send">내 전투 분석 의뢰하기</a>':''}${p?'<a class="btn" href="#battle-need">더 필요한 데이터 보기</a>':''}</div>`;
 /* 목록: 전투력이 더 높은 상대는 첫 화면에, 더 낮은 상대는 #battle-low에. 둘 다 상대 전투력이 높은 순서 */
 const bhi=u=>u.p[1]>=u.p[0],bct=L=>{const b=L.flatMap(u=>u.b),w=b.filter(x=>x.w).length;return [b.length,w,b.length-w]},bpp=L=>new Set(L.map(u=>u.s)).size;
-const brow=(u,two)=>{const no=u.e.filter(n=>!P[n]);return `<a class="box v bmu" href="#battle-m${u.k}"><span class="bmh"><span><b>${btt(u)}</b><small>${bwl(u)} · 상대 전투력 약 ${u.p[1]}만</small></span><i aria-hidden="true">›</i></span>${two?`<small class="k">우리</small>${bfs(u.o)}<small class="k">상대</small>`:''}${bfs(u.e)}${no.length?`<small class="bnp">그림이 없는 포켓몬: ${no.map(bnm).join(', ')}</small>`:''}</a>`};
-const bmiss=()=>{const n=BX.reduce((a,x)=>a+x[2],0);return n?`<p class="bms"><b>승패를 모르는 판 ${n}번</b>은 여기에 없습니다. 결과 화면을 놓친 판이라, 실제 승률은 다를 수 있습니다.</p>`:''};
+const brow=(u,two)=>{const no=u.e.filter(n=>!P[n]);return `<a class="box v bmu" href="#battle-m${u.k}"><span class="bmh"><span><b>${btt(u)}</b><small>${bwl(u)} · 상대 전투력 약 ${u.p[1]}만</small>${bmq([u])?`<small>승패를 모르는 판 ${bmq([u])}번</small>`:''}</span><i aria-hidden="true">›</i></span>${two?`<small class="k">우리</small>${bfs(u.o)}<small class="k">상대</small>`:''}${bfs(u.e)}${no.length?`<small class="bnp">그림이 없는 포켓몬: ${no.map(bnm).join(', ')}</small>`:''}</a>`};
+/* 승패를 모르는 판. BX=[날짜, a 또는 f, {기호: 수}] */
+const bmq=L=>BX.reduce((a,[d,k,q])=>a+Object.keys(q).reduce((c,g)=>c+(L.some(u=>u.s===g&&u.g===g+k&&u.b.some(x=>x.d===d))?q[g]:0),0),0);
+const bmiss=(L,h)=>{const n=bmq(L);return n?`<p class="bms">${h||'이 밖에'} <b>승패를 모르는 판이 ${n}번</b> 있습니다. 결과 화면을 놓친 판이라 승패에 넣지 않았습니다.</p>`:''};
 function vBat(){
  const k=location.hash.slice(8),[u,x]=bfind(k),m=$('m');
  if(BON<1){m.innerHTML=`<h2>전투 기록</h2><div class="empty">${BON?'기록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.':'기록을 불러오는 중입니다.'}</div>`;return}
  if(x)return vBat1(u,x);if(u)return vBatM(u);if(k==='send'&&BSEND)return vBatS();if(k==='need')return vBatN();
  const two=new Set(BM.map(u=>bsk(u.o))).size>1,S=[...BM].sort((a,b)=>b.p[1]-a.p[1]),H=S.filter(bhi),L=S.filter(u=>!bhi(u)),[hn,hw,hl]=bct(H),[ln,lw,ll]=bct(L);
- if(k==='low'){m.innerHTML=`<h2>${BPG.low}</h2><p class="sub">상대 ${bpp(L)}명과 싸운 ${ln}판 ${lw}승 ${ll}패입니다. 상대 전투력이 높은 순서입니다.</p>${bmiss()}<div class="bgr">${L.map(u=>brow(u,two)).join('')}</div>`;return}
+ if(k==='low'){m.innerHTML=`<h2>${BPG.low}</h2><p class="sub">상대 ${bpp(L)}명과 싸운 ${ln}판 ${lw}승 ${ll}패입니다. 상대 전투력이 높은 순서입니다.</p>${bmiss(L)}<div class="bgr">${L.map(u=>brow(u,two)).join('')}</div>`;return}
  m.innerHTML=`<h2>전투 기록</h2><p class="sub">실제로 싸운 ${hn+ln}판의 결과입니다. 마지막 기록: ${cmd(BM.flatMap(u=>u.b.map(x=>x.d)).sort().pop())}</p>
- <div class="box bwt"><h3>상대 전투력에 따른 승패</h3><dl><div><dt>우리보다 높을 때</dt><dd>${hw}승 ${hl}패</dd></div><div><dt>우리보다 낮을 때</dt><dd>${lw}승 ${ll}패</dd></div></dl>${bmiss()}</div>${bgo(1)}
+ <div class="box bwt"><h3>상대 전투력에 따른 승패</h3><dl><div><dt>우리보다 높을 때</dt><dd>${hw}승 ${hl}패</dd></div><div><dt>우리보다 낮을 때</dt><dd>${lw}승 ${ll}패</dd></div></dl>${bmiss(H,'더 높은 상대와 싸운 판 가운데')}${bmiss(L,'더 낮은 상대와 싸운 판 가운데')}</div>${bgo(1)}
  ${two?'':`<div class="box bus"><h3>우리 덱</h3><p class="sub">모든 판을 이 여섯 마리로 싸웠습니다.</p>${bfs(BM[0].o)}</div>`}
  <h2>전투력이 더 높은 상대</h2><p class="sub">상대 전투력이 높은 순서입니다. 덱이 바뀐 상대는 따로 나눴습니다.</p><div class="bgr">${H.map(u=>brow(u,two)).join('')}</div>
  ${L.length?`<h2>${BPG.low}</h2><a class="row bro box" href="#battle-low"><span><b>상대 ${bpp(L)}명 모두 보기</b><small>${ln}판 ${lw}승 ${ll}패</small></span><i aria-hidden="true">›</i></a>`:''}`;
 }
 function vBatM(u){
  const L=u.b.filter(x=>x.r),av=(s,c)=>L.reduce((a,x)=>a+bsum(x,s,c),0)/L.length,pa=(s,i,c)=>L.reduce((a,x)=>a+x.r[s][i][c],0)/L.length;
- $('m').innerHTML=`<section class="one"><h2>${btt(u)}</h2><p class="sub">${bwl(u)} · ${bpw(u)}</p>${(o=>o.length?`<div class="bot"><small>같은 상대의 다른 기록</small>${o.map(v=>`<a class="btn" href="#battle-m${v.k}">${v.w}${v.mu?` · 덱 ${v.no}`:''}</a>`).join('')}</div>`:'')(BM.filter(v=>v.s===u.s&&v!==u))}${bfield(u)}
+ $('m').innerHTML=`<section class="one"><h2>${btt(u)}</h2><p class="sub">${bwl(u)} · ${bpw(u)}</p>${bmiss([u])}${(o=>o.length?`<div class="bot"><small>같은 상대의 다른 기록</small>${o.map(v=>`<a class="btn" href="#battle-m${v.k}">${v.w}${v.mu?` · 덱 ${v.no}`:''}</a>`).join('')}</div>`:'')(BM.filter(v=>v.s===u.s&&v!==u))}${bfield(u)}
  <div class="box bcp"><h3>한 판 평균</h3>${bvs('여섯 마리를 더한 값')}${bcm(av)}${L.length<u.b.length?`<p class="sub">통계가 없는 ${u.b.length-L.length}판은 뺐습니다.</p>`:''}</div>
  ${bsee([...bauto(u),...bmo(u,['확인'])],[...bmo(u,['추측','이름']),bpos])}<h2>한 판씩 보기</h2>${[...new Set(u.b.map(x=>x.d))].reverse().map((d,i)=>{const L=u.b.filter(x=>x.d===d),w=L.filter(x=>x.w).length;return `<details class="panel"${i?'':' open'}><summary>${cmd(d)} · ${L.length}판 ${w}승 ${L.length-w}패</summary><div class="list">${L.map(x=>`<a class="row bro" href="#battle-${x.i}">${bbd(x)}<span><b>${x.no}판</b><small>${x.t?`${x.t}턴 · 남은 수 ${x.a[0].length} 대 ${x.a[1].length}`:'통계 없음'}</small></span><i aria-hidden="true">›</i></a>`).join('')}</div></details>`}).join('')}</section>`;
 }
