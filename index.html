@@ -338,7 +338,7 @@ function vNotice(){
 let BM=[],BMO=[],BX=[],BON=0;const BSEND="",bsk=L=>[...L].sort().join();
 const bun=d=>d.b.map(([D0,s,k,n,w,t,p0,p1,o,e,a0,a1,r,c])=>({i:D0.slice(2).replace(/-/g,'')+s+k+n,d:D0,s,k:k==='a'?'아레나':'친구 도전',n,w,t,p:[p0,p1],o:d.k[o],e:d.k[e],a:t?[a0,a1].map(q=>[...q].map(Number)):null,r:r?[0,18].map(z=>[0,1,2,3,4,5].map(i=>r.slice(z+i*3,z+i*3+3))):null,c:d.c[c]}));
 const bset=d=>{const M={},N={};BMO=d.m;BX=d.x;for(const x of bun(d)){const g=x.s+(x.k==='아레나'?'a':'f'),k=g+'|'+bsk(x.o)+'|'+bsk(x.e);let u=M[k];if(!u){N[g]=(N[g]||0)+1;u=M[k]={k:g+N[g],n:'상대 '+x.s,s:x.s,w:x.k,no:N[g],g,b:[]}}u.b.push(x);x.no=u.b.length;u.o=x.o;u.e=x.e;u.p=x.p;u.d=x.d}BM=Object.values(M);BM.forEach(u=>u.mu=N[u.g]>1);BM.sort((a,b)=>a.s<b.s?-1:a.s>b.s?1:a.g<b.g?-1:a.g>b.g?1:b.no-a.no);BON=1};
-const bload=()=>fetch('battle.json').then(r=>{if(!r.ok)throw 0;return r.json()});
+const bload=()=>fetch('battle.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 const bget=()=>bload().then(d=>{bset(d);if(/^#battle/.test(location.hash))route()}).catch(()=>{BON=-1;if(/^#battle/.test(location.hash))route()});
 const BPG={low:'전투력이 더 낮은 상대',send:'분석 의뢰하기',need:'더 필요한 데이터'},btt=u=>`${u.n} · ${u.w}${u.mu?` · 덱 ${u.no}`:''}`;
 const bfind=k=>{for(const u of BM){if(k==='m'+u.k)return [u];const x=u.b.find(x=>x.i===k);if(x)return [u,x]}return []};
