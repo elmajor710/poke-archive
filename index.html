@@ -176,6 +176,7 @@ footer.note{padding-block:18px}.hero{padding-top:16px}main{padding-top:18px}.cat
 .cd{display:block;text-decoration:none;color:inherit;position:relative}.cd:hover{border-color:var(--link)}.cd .ih::after{content:"›";margin-left:auto;font-size:26px;font-weight:400;color:var(--link)}
 .fx{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:9px 0}.fx+.fx{border-top:1px solid var(--line)}.fx .n{font-weight:700;color:var(--mute);font-size:14.5px}.fx>b{text-align:right;white-space:nowrap;font-size:18px}.fx.nx{border:0;padding-top:0;margin-top:-4px}.fx.nx .n{visibility:hidden}.fx .meter{grid-column:1/-1;height:9px;margin:0}
 .lt .btn[aria-current]{background:var(--ink);color:var(--card)}.two .cd{margin:0}.one{max-width:820px}.one .gt td{font-weight:400}.one .gt .now td{font-weight:600}
+.nt{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 14px;margin-bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);color:var(--ink);text-decoration:none}.nt:hover{border-color:var(--link)}.nt b{flex:none;background:#b3213a;color:#fff;font-size:14px;border-radius:6px;padding:2px 9px}.nt span{flex:1;font-weight:600}.nt i{font-style:normal;font-size:24px;line-height:1;color:var(--link)}.ntt{font-size:22px;font-weight:700;margin:4px 0 0}.ntl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.ntl a{text-decoration:none}
 </style></head><body>
 <header><div class="w hd"><button class="logo" data-home>몬스터 팩 도감</button><nav id="nav" aria-label="메뉴"></nav><div class="sk" role="group" aria-label="화면 색 고르기">색<button data-skin="b" aria-label="파랑과 노랑" title="파랑과 노랑"></button><button data-skin="a" aria-label="진회색과 빨강" title="진회색과 빨강"></button><button data-skin="c" aria-label="어두운 색" title="어두운 색"></button></div></div></header>
 <div class="strip"><div class="w"><div class="mv" role="group" aria-label="이동"><button id="bk" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>뒤로</button><button data-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg>홈</button><button data-find><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 100 13 6.5 6.5 0 000-13M15.5 15.500L20 20"/></svg>검색</button><button data-top><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>맨 위</button></div><nav id="cr" aria-label="지금 위치"></nav></div></div>
@@ -239,7 +240,7 @@ let ST=[],bk=null;const nz=h=>h===''||h==='#'?'#home':h,save=()=>{try{sessionSto
 const crumb=()=>{const h=location.hash.slice(1)||'home',a=(k,t)=>`<a href="#${k}">${t}</a>`,P0=['<button data-home>홈</button>'];
  if(h.startsWith('p-')&&P[h.slice(2)])P0.push(a('home','포켓몬'),`<b>${E(P[h.slice(2)].n)}</b>`);
  else if(h.startsWith('w-')&&Wp[h.slice(2)])P0.push(a('weapon','전용무기'),`<b>${E(Wp[h.slice(2)].n)}</b>`);
- else{const m=/^(chip|rune|guide)-(.+)/.exec(h),n=NAV.find(n=>n[0]===(m?m[1]:h));if(m){P0.push(a(m[1],n[1]));const x=m[2]==='slot'?'자리마다 붙는 속성':m[2]==='res'?'6개를 다 끼웠을 때':m[1]==='guide'?(SUB(m[2])?(P0.push(a('guide-play','콘텐츠별 안내')),m[2].startsWith('card_')&&P0.push(a('guide-play_card','카드 모험')),P0.push(a(...SUB(m[2])[1])),SUB(m[2])[0]):m[2].startsWith('play_')?(P0.push(a('guide-play','콘텐츠별 안내')),PL.find(x=>x[0]===m[2].slice(5))?.[1]):GU.find(g=>g[0]===m[2])?.[1]):(m[1]==='chip'?D.C:D.R)[m[2]]?.n;if(x)P0.push(`<b>${E(x)}</b>`)}else if(n&&h!=='home')P0.push(`<b>${n[1]}</b>`);else if(busy())P0.push(`<b>${S.goal.length?S.goal.map(i=>G[i][0]).join(', ')+' 찾기':S.q.trim()?E(S.q.trim())+' 찾기':'조건으로 고르기'}</b>`)}
+ else{const m=/^(chip|rune|guide)-(.+)/.exec(h),n=NAV.find(n=>n[0]===(m?m[1]:h));if(m){P0.push(a(m[1],n[1]));const x=m[2]==='slot'?'자리마다 붙는 속성':m[2]==='res'?'6개를 다 끼웠을 때':m[1]==='guide'?(SUB(m[2])?(P0.push(a('guide-play','콘텐츠별 안내')),m[2].startsWith('card_')&&P0.push(a('guide-play_card','카드 모험')),P0.push(a(...SUB(m[2])[1])),SUB(m[2])[0]):m[2].startsWith('play_')?(P0.push(a('guide-play','콘텐츠별 안내')),PL.find(x=>x[0]===m[2].slice(5))?.[1]):GU.find(g=>g[0]===m[2])?.[1]):(m[1]==='chip'?D.C:D.R)[m[2]]?.n;if(x)P0.push(`<b>${E(x)}</b>`)}else if(h==='notice')P0.push(`<b>공지</b>`);else if(n&&h!=='home')P0.push(`<b>${n[1]}</b>`);else if(busy())P0.push(`<b>${S.goal.length?S.goal.map(i=>G[i][0]).join(', ')+' 찾기':S.q.trim()?E(S.q.trim())+' 찾기':'조건으로 고르기'}</b>`)}
  $('cr').innerHTML=P0.map(x=>x.replace('<b>','<b aria-current="page">')).join('<i aria-hidden="true">›</i>');$('bk').disabled=!busy()&&!ST.length&&/^#?(home)?$/.test(location.hash)};
 const wipe=()=>{S.goal=[];S.q='';S.ty=[];S.gr=S.ro='';S.full=0;$('q').value=''};
 const to=h=>{if(location.hash!=='#'+h){clicked=1;location.hash=h}};
@@ -247,12 +248,22 @@ const goBack=()=>{if(busy()){wipe();vHome();scrollTo(0,0);return}let e;do e=ST.p
 const goHome=()=>{if($('d').open)$('d').close();wipe();if(/^#?(home)?$/.test(location.hash))vHome();else to('home');scrollTo(0,0)};
 const skin=k=>{S.skin=k;document.documentElement.dataset.skin=k;document.querySelectorAll('[data-skin]').forEach(b=>b.tagName==='BUTTON'&&b.setAttribute('aria-pressed',b.dataset.skin===k))};
 const NAV=[['home','포켓몬'],['weapon','전용무기'],['chip','칩'],['rune','룬'],['term','용어'],['compare','비교'],['guide','길잡이']];
+const NT={t:'12월 31일 점검과 1월 이벤트',b:'12월 31일 17:00~20:00 점검, 1월 이벤트',e:[
+ ['12월 31일 ~ 1월 1일',[['경험 던전 횟수 +1']]],
+ ['1월 1일 ~ 1월 2일',[['일반 스테이지 도전 유례']]],
+ ['1월 1일 ~ 1월 3일',[['기간 한정 가챠: 큐레무·화이트, 큐레무·블랙, 마기아나, 지가르데',[['화이트큐레무','006'],['블랙큐레무','007'],['마기아나','048'],['지가르데 10%폼','038'],['지가르데 50%폼','039'],['지가르데 100%폼','040']]],['칩 가챠, 칩 패키지'],['류석 가챠, 류석 패키지'],['부석 가챠, 부석 패키지'],['파편 전환'],['육성 주간 카드'],['육성 자원 패키지'],['충전 유례'],['충전 룰렛'],['일상 미니게임: 매치3']]],
+ ['1월 2일 ~ 1월 3일',[['에테르 낙원 골드 2배']]],
+ ['1월 4일 ~ 1월 5일',[['선물 던전 횟수 +1']]],
+ ['1월 6일 ~ 1월 7일',[['무한의 탑 소탕 2배']]]]};
+function vNotice(){
+ $('m').innerHTML=`<section class="one"><h2>${NT.t}</h2><p class="sub">게임 공지를 옮긴 글입니다. 올린 날: 2026년 12월 31일</p><div class="box v"><h3>점검 시간</h3><p class="ntt">2026년 12월 31일 17:00~20:00</p><ul><li>점검하는 동안에는 게임에 접속할 수 없습니다.</li><li>다시 열리는 시간은 진행 상황에 따라 늦어지거나 빨라질 수 있습니다.</li></ul></div><h2>이벤트 일정</h2>${NT.e.map(g=>`<div class="box v"><h3>${g[0]}</h3><ul>${g[1].map(x=>`<li>${x[0]}${x[1]?`<div class="ntl">${x[1].filter(q=>P[q[1]]).map(q=>`<a class="btn" href="#p-${q[1]}">${q[0]}</a>`).join('')}</div><small class="k">단추를 누르면 도감이 열립니다. 지가르데가 어느 폼인지는 공지에 없습니다.</small>`:''}</li>`).join('')}</ul></div>`).join('')}<p class="sub" style="margin-top:14px">게임을 하다가 문제가 생기면 게임 커뮤니티로 DM을 보내 달라고 안내되어 있습니다.</p></section>`;
+}
 function route(){
  const h0=location.hash.slice(1)||'home',one=/^(chip|rune|guide)-(\w+)$/.exec(h0),h=h0.replace(/^(chip|rune|guide)-.*/,'$1'),home=h==='home';
  const cur=h[0]==='w'&&h!=='weapon'?'weapon':h.startsWith('p-')?'home':h;
  $('nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}"${n[0]===cur?' aria-current="page"':''}>${n[1]}</a>`).join('');
  $('hero').hidden=!home;
- const V={home:vHome,weapon:vWeapons,chip:vChip,rune:vRune,term:vTerm,compare:vCmp,guide:vGuide};
+ const V={home:vHome,weapon:vWeapons,chip:vChip,rune:vRune,term:vTerm,compare:vCmp,guide:vGuide,notice:vNotice};
  if($('d').open)$('d').close();
  if(h==='chip'&&one&&D.C[one[2]])vChip1(+one[2]);else if(h==='chip')vChip(h0);else if(h==='rune'&&one&&D.R[one[2]])vRune1(+one[2]);else if(h==='guide')vGuide(one?.[2]);else if(h.startsWith('p-')&&P[h.slice(2)])vMon(P[h.slice(2)]);else if(h.startsWith('w-')&&Wp[h.slice(2)])vWeapon(Wp[h.slice(2)]);else (V[h]||vHome)();crumb();
 }
@@ -302,6 +313,7 @@ function index(){
  KD.forEach((c,i)=>docs.push({k:'카드 모험',gd:1,cs:i,h:cn(i),n:c[0],x:[`${CK[c[1]]} 카드${c[2]?' '+c[2]+'코인':''}${c[3].length?' '+c[3].join(', '):''}`,...c[5].slice(0,1)].filter(Boolean),kw:[]}));
  TR.forEach((t,i)=>docs.push({k:'카드 모험',gd:1,h:'guide-tr_'+i,n:t[0],x:['카드 모험 캐릭터(트레이너), 스타일 '+t[1].join(', '),...t[3].map(x=>x[0]+': '+x[4])],kw:[]}));
  CW.length&&docs.push({k:'카드 모험',gd:1,h:'guide-cword',n:'카드 용어',x:CW.map(x=>x[0]+': '+x[1]),kw:[]});
+ docs.push({k:'길잡이',gd:1,h:'notice',n:'공지: '+NT.t,x:['점검 시간 2026년 12월 31일 17:00~20:00',...NT.e.flatMap(g=>g[1].map(x=>`${g[0]}: ${x[0]}`))],kw:['이벤트','점검','공지사항']});
  docs.push({k:'길잡이',gd:1,h:'guide-gymb',n:'체육관 도전 버프',x:GB.flat().map(x=>x[0]),kw:[]});
  for(const g of GU)docs.push({k:'길잡이',gd:1,h:'guide-'+g[0],n:g[1],x:g[3]?g[3]():txt(g[2]()),kw:[]});
  HP=HELP();HP.forEach((h,i)=>docs.push({k:'육성 안내',hp:i,n:h.n,x:h.x,kw:[]}));
@@ -416,7 +428,7 @@ function vHome(){
  const L=D.P.filter(p=>S.ty.every(t=>p.t.includes(t))&&(!S.gr||p.g===S.gr)&&(!S.ro||rom(p,S.ro))&&(!S.full||(S.full==2?!p.sk:p.sk))),tot=p=>p.bs?p.bs[0]:0;
  if(S.so==='name')L.sort((a,b)=>a.n.localeCompare(b.n,'ko'));if(S.so==='bs')L.sort((a,b)=>tot(b)-tot(a));
  const C=[['weapon','전용무기',D.W.length+'종, 누구의 무기인지'],['chip','칩',D.C.length+'세트, 2개와 4개 효과'],['rune','룬',D.R.length+'유형, 등급별 수치'],['term','용어',Object.keys(T).length+'개, 뜻과 나오는 곳'],['compare','비교','둘 중 누구를 키울까'],['guide','길잡이','이벤트, 육성 메뉴 설명']],CI={weapon:im('w001','ct'),chip:im('c0','ct'),rune:im('r0','ct'),term:'<i class="ct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h6a2 2 0 012 2v14a2 2 0 00-2-2H5zM21 4h-6a2 2 0 00-2 2v14a2 2 0 012-2h6z"/></svg></i>',compare:'<i class="ct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></i>',guide:'<i class="ct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18M15.500 8.500l-2 5-5 2 2-5z"/></svg></i>'};
- $('m').innerHTML=`<div class="cats">${C.map(c=>`<a href="#${c[0]}">${CI[c[0]]}<b>${c[1]}</b><span>${c[2]}</span></a>`).join('')}</div>
+ $('m').innerHTML=`<a class="nt" href="#notice"><b>공지</b><span>${NT.b}</span><i aria-hidden="true">›</i></a><div class="cats">${C.map(c=>`<a href="#${c[0]}">${CI[c[0]]}<b>${c[1]}</b><span>${c[2]}</span></a>`).join('')}</div>
  <div class="qt types" role="group" aria-label="타입">${Object.keys(TC).map(t=>`<button data-ty="${t}" aria-pressed="${S.ty.includes(t)}" style="background:${TC[t]}">${t}</button>`).join('')}</div>
  <div class="qf" role="group" aria-label="등급과 역할">${['SS','S+'].map(g=>`<button class="btn${S.gr===g?' on':''}" aria-pressed="${S.gr===g}" data-gr="${g}">${g}</button>`).join('')}<i></i>${Object.keys(RN).map(k=>`<button class="btn${S.ro===k?' on':''}" aria-pressed="${S.ro===k}" data-ro="${k}">${RN[k]}</button>`).join('')}</div>
  <div class="duo">${panel().replace('타입, 등급, 역할로 좁히기','타입으로 찾기')}<details class="panel"><summary>처음 보는 말 풀이</summary><div>${WORDS}</div></details></div>
